@@ -1,0 +1,61 @@
+# Weight Estimation Model Configuration
+# Beach Cleaning Robot - Weight Estimation System
+
+# Model Configuration
+model:
+  backbone: 'resnet50'  # Options: resnet34, resnet50, efficientnet_b0
+  num_classes: 6  # Number of garbage types
+  dropout: 0.3
+
+# Data Configuration
+data_dir: 'data/datasets/garbage_classification'
+image_size: [224, 224]
+batch_size: 32
+num_workers: 4
+
+# Training Configuration
+num_epochs: 50
+learning_rate: 1e-4
+weight_decay: 1e-4
+
+# Loss Weights
+weight_regression_weight: 1.0
+classification_weight: 0.3
+confidence_weight: 0.1
+
+# Optimization
+optimizer: 'adamw'
+scheduler: 'reduce_lr_on_plateau'
+scheduler_patience: 5
+scheduler_factor: 0.5
+
+# Logging and Monitoring
+log_dir: 'logs'
+save_dir: 'checkpoints'
+save_interval: 10
+use_wandb: false
+wandb_project: 'beach-cleaning-robot'
+
+# Validation
+val_split: 0.2
+random_seed: 42
+
+# Data Augmentation
+augmentation:
+  horizontal_flip: 0.5
+  random_rotate: 0.5
+  brightness_contrast: 0.3
+  hue_saturation: 0.3
+
+# Model Performance Targets
+targets:
+  weight_mae: 50.0  # grams
+  weight_rmse: 100.0  # grams
+  classification_accuracy: 0.85
+  segregation_accuracy: 0.90
+
+# Robot Integration
+robot:
+  tray_threshold: 500  # grams - objects lighter than this use tray
+  confidence_threshold: 0.7  # minimum confidence for reliable prediction
+  max_inference_time: 0.1  # seconds - maximum allowed inference time 

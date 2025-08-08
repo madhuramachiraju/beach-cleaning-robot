@@ -1,0 +1,12 @@
+Beach Cleaning Robot - Weight Estimation Dataset
+==================================================
+
+Primary dataset path: data/datasets/garbage_classification
+Classes: cardboard, glass, metal, paper, plastic, trash
+Weight range: 50-800 grams
+Kaggle datasets: Not available
+
+Usage:
+1. Place your actual dataset images in the class directories
+2. Update the CSV files with actual image paths and weights
+3. Run the training script: python train.py
